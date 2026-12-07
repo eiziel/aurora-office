@@ -1,6 +1,6 @@
 /* The four app demos. Each window runs one ui.loop (assets/ui/ui.js): one cycle of about 3.2 s shows
    one function of the app, the next cycle the next one, and every cycle starts and ends on the
-   finished picture that still() draws. Reduced motion and a phone keep the finished picture. */
+   finished picture that still() draws. Reduced motion keeps the finished picture; phones run the demos too (the client asked for it). */
 import { loop, POINTER_SVG } from './assets/ui/ui.js';
 
 const $ = (root, s) => root.querySelector(s);
@@ -26,7 +26,8 @@ const spot = (win, el) => {
 async function glide(api, win, el, ms = 650) {
   const p = pointer(win);
   const [x, y] = spot(win, el);
-  const x0 = p.dataset.x ? +p.dataset.x : x + 150, y0 = p.dataset.y ? +p.dataset.y : y + 90;
+  // the first glide comes in from lower right, kept inside the window on a narrow phone
+  const x0 = p.dataset.x ? +p.dataset.x : Math.min(x + 150, win.clientWidth - 28), y0 = p.dataset.y ? +p.dataset.y : Math.min(y + 90, win.clientHeight - 28);
   p.classList.add('on');
   await api.tween(ms, k => { p.style.transform = `translate(${x0 + (x - x0) * k}px, ${y0 + (y - y0) * k}px)`; }, ease);
   p.dataset.x = x; p.dataset.y = y;
@@ -52,14 +53,14 @@ async function rewrite(api, el, text) {
   await api.wait(260); el.classList.remove('is-new');
 }
 
-const phone = matchMedia('(max-width: 639px)');
 function run(win, scenes, still) {
   if (!win) return;
-  if (phone.matches) { still(); return; }   // a phone holds the finished picture (motion.md)
   let n = 0;
   const reset = () => { hidePointer(win); still(); };
   loop(win, async api => {
-    const scene = scenes[n++ % scenes.length];
+    // a scene whose control is hidden at this width (a phone hides + Slide and the page thumbs) is skipped
+    const shown = scenes.filter(sc => !sc.needs || win.querySelector(sc.needs)?.offsetParent);
+    const scene = shown[n++ % shown.length];
     $$(win, '[data-scene]').forEach(el => el.classList.toggle('is-on', el.dataset.scene === scene.id));
     await scene.play(api);
     hidePointer(win);
@@ -190,7 +191,7 @@ function run(win, scenes, still) {
         deck.dataset.theme = 'noite'; night.classList.add('is-on'); light.classList.remove('is-on');
         await api.wait(1400);
       } },
-      { id: 'novo', play: async api => {
+      { id: 'novo', needs: '[data-sl-add]', play: async api => {
         thumb.classList.add('is-off'); await api.wait(200);
         await glide(api, win, add);
         await press(api, win, add);
@@ -255,7 +256,7 @@ function run(win, scenes, still) {
         await press(api, win, box); box.classList.add('is-on');
         await api.wait(1500);
       } },
-      { id: 'organizar', play: async api => {
+      { id: 'organizar', needs: '[data-p-thumbs]', play: async api => {
         thumbs.classList.add('is-swapped', 'no-anim'); await api.wait(40); thumbs.classList.remove('no-anim');
         await api.wait(600);
         thumbs.classList.remove('is-swapped');
