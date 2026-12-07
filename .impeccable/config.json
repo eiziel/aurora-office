@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-07T00:48:31.678Z",
+        "reason": "Claude triage: flagged lines are the hero window mock and the app-frame panes, flush to their window borders by the design-taste app-frame recipe; rendered screenshots at 1440/390 show 12-16px insets on every text run"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-07T02:10:12.789Z",
+        "reason": "Claude triage: the page sets Host Grotesk; Arial appears only in demos.css .pw__in, mimicking a PDF form field"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T02:10:21.216Z",
+        "reason": "Claude triage: the dot is a kit layout.css rule (.ly-live); no .ly-live element exists on this page"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T02:10:21.483Z",
+        "reason": "Claude triage: the #c8b092 halo is a kit layout.css rule for another hero; this page's hero does not draw it"
+      }
+    ]
+  }
+}
