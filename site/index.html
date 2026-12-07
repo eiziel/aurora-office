@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Office: suíte de escritório no navegador</title>
+<meta name="description" content="Texto, planilha, slides e PDF que abrem e salvam arquivos .docx, .xlsx, .pptx e .pdf direto no navegador, sem conta e sem enviar documentos para a internet.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Office: suíte de escritório no navegador">
+<meta property="og:description" content="Escreva, calcule, apresente e assine PDFs sem instalar nada. Seus arquivos ficam no seu computador.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<!-- <link rel="canonical" href="https://[domínio do cliente]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/files/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="demos.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<!-- type: software
+     deal: hero centred, nav nav-centre, close close-type, footer footer-dark, rhythm space, buttons pill, mark stack,
+           palette soot-pale-lime (dealt --dark for the client's ask of a dark page: a near-black desk where the light
+           app windows read like documents under a lamp, the lime a highlighter's stroke), type host, radius soft,
+           effect gradient-mesh (hero frame, still), card ground painterly-landscape
+     hero: the Aurora start screen, load-once (data-ly-steps); the hero's effect is its one timed loop
+     loops: Texto, Planilha, Slides and PDF each run one window loop in their own section, a function a cycle (demos.js),
+            held on a phone
+     moments: word-highlight in #privacidade (the one promise the product makes: nothing leaves the computer) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Aurora Office</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#texto">Apps <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">Os quatro apps</p>
+              <a href="#texto">Texto<span>Documentos .docx com estilos</span></a>
+              <a href="#planilha">Planilha<span>Fórmulas em português, salva .xlsx</span></a>
+              <a href="#slides">Slides<span>Três temas e tela cheia</span></a>
+              <a href="#pdf">PDF<span>Destaca, preenche e assina</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Seus arquivos</p>
+              <a href="#recursos">Formatos<span>Abre .docx, .xlsx, .pptx e .pdf</span></a>
+              <a href="#privacidade">Privacidade<span>Nada sai do seu computador</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#slides">Slides</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pdf">PDF</a></div>
+      <div class="nav__item"><a class="nav__link" href="#perguntas">Perguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="app/">Abrir o Aurora Office</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#texto"><span>4 apps: Texto, Planilha, Slides e PDF</span><span class="muted">Ver os apps</span></a>
+        <h1 id="hero-h">Suíte de escritório no navegador</h1>
+        <p class="hero__lead">Escreva, calcule, apresente e assine PDFs sem instalar nada. O Aurora abre e salva .docx, .xlsx, .pptx e .pdf, e seus documentos ficam no seu computador.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="app/">Abrir o Aurora Office<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#texto">Ver os quatro apps</a></div>
+      </div>
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="7" role="img" aria-label="A tela inicial do Aurora Office com os quatro apps: Texto, Planilha, Slides e PDF">
+        <div class="ly-piece ui ui-demo aw aw--home" aria-hidden="true">
+          <div class="aw__bar"><span class="aw__dots"><i></i><i></i><i></i></span><b>Aurora Office</b><span class="aw__sp"></span><span class="aw__open">Abrir arquivo</span></div>
+          <div class="home">
+            <p class="mh">O que vamos criar hoje?</p>
+            <div class="home__apps">
+              <div class="home__app"><span class="aw__app aw__app--doc">T</span><b>Texto</b><span>Cartas, relatórios e contratos em .docx</span><em>Novo documento</em></div>
+              <div class="home__app"><span class="aw__app aw__app--sheet">X</span><b>Planilha</b><span>Contas e fórmulas como SOMA e SE em .xlsx</span><em>Nova planilha</em></div>
+              <div class="home__app"><span class="aw__app aw__app--slides">S</span><b>Slides</b><span>Temas e tela cheia, salvos em .pptx</span><em>Nova apresentação</em></div>
+              <div class="home__app"><span class="aw__app aw__app--pdf">P</span><b>PDF</b><span>Destaque, preencha e assine</span><em>Novo PDF</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="texto" aria-labelledby="texto-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="texto-h" class="span-5">Um editor de Texto que salva em .docx</h2>
+        <p class="span-6 start-7">Escreva com títulos, listas, negrito e alinhamento, e baixe o documento em .docx para abrir no Word. O rascunho fica salvo neste navegador enquanto você escreve. <a class="link" href="app/">Escrever um documento</a></p>
+      </div>
+      <div class="aw ui ui-demo demo fill" data-demo="texto" data-visual data-ui-pause-host role="img" aria-label="O app Texto do Aurora Office: um relatório recebe um tópico novo, negrito e o estilo Título 1, e é baixado como .docx">
+        <div class="aw__bar" aria-hidden="true"><span class="aw__dots"><i></i><i></i><i></i></span><span class="aw__app aw__app--doc">T</span><span><b>Relatório de outubro</b><span class="aw__crumb"> · Texto</span></span><span class="aw__sp"></span><span class="aw__saved" data-t-saved>Salvo neste navegador</span></div>
+        <div class="aw__tools" aria-hidden="true"><span class="sel" data-t-style>Título 1</span><span data-t-b><b>N</b></span><span><i>I</i></span><span><u>S</u></span><span class="opt">• Lista</span><span class="opt">1. Lista</span><span class="opt">Centro</span><span class="aw__sp"></span><span data-t-dl>Baixar .docx</span></div>
+        <div class="aw-body" aria-hidden="true">
+          <div class="aw__page">
+            <p class="mh" data-t-title>Relatório de outubro</p>
+            <p>As vendas da loja <span class="bw is-b" data-t-bold>cresceram 12%</span> em outubro, puxadas pelo atendimento por telefone. Abaixo, os três pontos para a reunião de segunda.</p>
+            <ul>
+              <li>Fechar o orçamento de 2027 até dia 15</li>
+              <li>Revisar o estoque da filial do centro</li>
+              <li data-t-item>Montar os slides para a diretoria</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="planilha" aria-labelledby="planilha-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="planilha-h" class="span-5">Uma planilha que entende SOMA e SE</h2>
+        <p class="span-6 start-7">Escreva as fórmulas em português ou em inglês, com intervalos como B2:B7. Ao salvar, o Aurora grava tudo no padrão do Excel, e o arquivo abre igual em outro programa. <a class="link" href="app/">Abrir uma planilha</a></p>
+      </div>
+      <div class="ui ui-demo app aw fill" data-demo="planilha" data-visual data-ui-pause-host role="img" aria-label="A Planilha do Aurora Office: as fórmulas SOMA, SE, MÉDIA e MÁXIMO são digitadas e calculadas num orçamento, que depois é baixado como .xlsx">
+        <div class="app__pane app__pane--list" aria-hidden="true">
+          <div class="ui ui-panel ui-win">
+            <div class="ui-win__bar">
+              <span class="ui-dots"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Planilha <i>/</i> <b>Fórmulas</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5h10v9H3zM3 7h10M7 3.5v9"/></svg>Planilha<em>20</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Texto</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-11zM8 10.5v2.5M5.5 13h5"/></svg>Slides</span>
+                <span class="ui-win__label">Grupos</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Contas</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Lógica</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Texto</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols"><span>Função</span><span>Exemplo</span><span>Estado</span><span>Grupo</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-scene="soma"><span class="ui-avatar" data-tone="1">Σ</span><span class="ui-win__who">SOMA</span><span class="ui-win__sub">=SOMA(B2:B7)</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Contas</span></li>
+                  <li class="ui-win__row" data-scene="se"><span class="ui-avatar" data-tone="3">SE</span><span class="ui-win__who">SE</span><span class="ui-win__sub">=SE(C6&gt;B6;"subiu";"ok")</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Lógica</span></li>
+                  <li class="ui-win__row" data-scene="media"><span class="ui-avatar" data-tone="4">MD</span><span class="ui-win__who">MÉDIA</span><span class="ui-win__sub">=MÉDIA(B2:B7)</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Contas</span></li>
+                  <li class="ui-win__row" data-scene="maximo"><span class="ui-avatar" data-tone="2">MX</span><span class="ui-win__who">MÁXIMO</span><span class="ui-win__sub">=MÁXIMO(B2:B7)</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Contas</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="5">MN</span><span class="ui-win__who">MÍNIMO</span><span class="ui-win__sub">=MÍNIMO(B2:B7)</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Contas</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">CT</span><span class="ui-win__who">CONT.VALORES</span><span class="ui-win__sub">=CONT.VALORES(A2:A7)</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Contas</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="3">E</span><span class="ui-win__who">E</span><span class="ui-win__sub">=E(B2&gt;0;C2&gt;0)</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Lógica</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="4">AR</span><span class="ui-win__who">ARRED</span><span class="ui-win__sub">=ARRED(B8/6;2)</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Contas</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="2">CC</span><span class="ui-win__who">CONCAT</span><span class="ui-win__sub">=CONCAT(A2;" ";B2)</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Texto</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="5">HJ</span><span class="ui-win__who">HOJE</span><span class="ui-win__sub">=HOJE()</span><span class="ui-win__st is-done">Pronto</span><span class="ui-win__age">Data</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" aria-hidden="true">
+          <div class="sh">
+            <div class="sh__bar"><span class="aw__app aw__app--sheet">X</span><span class="sh__name">Orçamento da loja</span><span class="sh__muted">· Planilha</span><span class="aw__sp"></span><span class="sh__dl" data-s-dl>Baixar .xlsx</span></div>
+            <div class="sh__fx"><b data-s-ref>B8</b><em data-s-fx>=SOMA(B2:B7)</em></div>
+            <div class="sh__grid">
+              <span class="h"></span><span class="h">A</span><span class="h">B</span><span class="h">C</span><span class="h">D</span>
+              <span class="h">1</span><span class="b">Despesa</span><span class="b n">Outubro</span><span class="b n">Novembro</span><span class="b">Situação</span>
+              <span class="h">2</span><span>Aluguel</span><span class="n">2.400,00</span><span class="n">2.400,00</span><span class="ok">ok</span>
+              <span class="h">3</span><span>Funcionários</span><span class="n">1.850,00</span><span class="n">1.850,00</span><span class="ok">ok</span>
+              <span class="h">4</span><span>Energia</span><span class="n">412,60</span><span class="n">398,10</span><span class="ok">ok</span>
+              <span class="h">5</span><span>Internet</span><span class="n">129,90</span><span class="n">129,90</span><span class="ok">ok</span>
+              <span class="h">6</span><span>Estoque</span><span class="n">980,00</span><span class="n">1.420,00</span><span class="up" data-c="D6">subiu</span>
+              <span class="h">7</span><span>Marketing</span><span class="n">300,00</span><span class="n">250,00</span><span class="ok">ok</span>
+              <span class="h">8</span><span class="b">Total</span><span class="b n sel" data-c="B8">6.072,50</span><span class="b n">6.448,00</span><span></span>
+              <span class="h">9</span><span>Média</span><span class="n" data-c="B9">1.012,08</span><span class="n">1.074,67</span><span></span>
+              <span class="h">10</span><span>Maior gasto</span><span class="n" data-c="B10">2.400,00</span><span class="n">2.400,00</span><span></span>
+              <span class="h">11</span><span></span><span></span><span></span><span></span>
+              <span class="h">12</span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="aw__toast" data-s-toast><svg viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Orçamento da loja.xlsx baixado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="slides" aria-labelledby="slides-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="slides-h" class="span-5">Slides com três temas e tela cheia</h2>
+        <p class="span-6 start-7">Escreva o título e os tópicos, troque o tema entre Claro, Noite e Areia e apresente em tela cheia, passando os slides com as setas do teclado. A apresentação sai em .pptx. <a class="link" href="app/">Montar uma apresentação</a></p>
+      </div>
+      <div class="aw ui ui-demo demo fill" data-demo="slides" data-visual data-ui-pause-host role="img" aria-label="O app Slides do Aurora Office: o título e os tópicos são escritos, o tema muda de Claro para Noite, um slide novo entra e a apresentação abre em tela cheia">
+        <div class="aw__bar" aria-hidden="true"><span class="aw__dots"><i></i><i></i><i></i></span><span class="aw__app aw__app--slides">S</span><span><b>Plano 2027</b><span class="aw__crumb"> · Slides</span></span><span class="aw__sp"></span><span class="aw__saved">Salvo neste navegador</span></div>
+        <div class="aw__tools" aria-hidden="true"><span class="opt" data-sl-add>+ Slide</span><span class="lbl opt">Tema</span><span data-sl-claro>Claro</span><span class="is-on" data-sl-noite>Noite</span><span class="opt">Areia</span><span class="aw__sp"></span><span data-sl-play>Apresentar</span><span class="opt">Baixar .pptx</span></div>
+        <div class="sw__body" data-sl-deck data-theme="noite" aria-hidden="true">
+          <div class="sw__thumbs"><span class="sw__th"></span><span class="sw__th is-on"></span><span class="sw__th"></span><span class="sw__th" data-sl-new></span></div>
+          <div class="sw__stage">
+            <div class="sw__slide">
+              <p class="mh" data-sl-title>Plano para 2027</p>
+              <ul><li data-sl-li>Abrir a segunda loja em março</li><li data-sl-li>Vender também pelo site</li><li data-sl-li>Treinar a equipe nova</li></ul>
+            </div>
+          </div>
+          <div class="sw__show" data-sl-show>
+            <div class="sw__slide"><p class="mh" data-sl-show-title>Plano para 2027</p><span class="sw__key" data-sl-key>→</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pdf" aria-labelledby="pdf-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="pdf-h" class="span-5">Um PDF para destacar, preencher e assinar no navegador</h2>
+        <p class="span-6 start-7">Marque trechos, preencha formulários, desenhe a sua assinatura e mude a ordem das páginas. O PDF baixado sai com tudo gravado na página, pronto para enviar. <a class="link" href="app/">Abrir um PDF</a></p>
+      </div>
+      <div class="aw ui ui-demo pw demo fill" data-demo="pdf" data-visual data-ui-pause-host role="img" aria-label="O app PDF do Aurora Office: um contrato recebe um trecho destacado, o nome preenchido, a assinatura desenhada e uma marca de concordo, as páginas mudam de ordem e o arquivo é baixado">
+        <div class="aw__bar" aria-hidden="true"><span class="aw__dots"><i></i><i></i><i></i></span><span class="aw__app aw__app--pdf">P</span><span><b>Contrato de serviço.pdf</b><span class="aw__crumb"> · PDF</span></span><span class="aw__sp"></span><span class="aw__saved">Salvo neste navegador</span></div>
+        <div class="aw__tools" aria-hidden="true">
+          <span class="pw__tool" data-p-tool="hl"><svg viewBox="0 0 16 16"><path d="m3 13 3-1 7-7-2-2-7 7-1 3ZM9.5 4.5l2 2"/></svg>Destacar</span>
+          <span class="opt"><svg viewBox="0 0 16 16"><path d="M3 3.5h10M8 3.5v9"/></svg>Texto</span>
+          <span class="pw__tool" data-p-tool="sign"><svg viewBox="0 0 16 16"><path d="M2 12c2-5 3-7 4-7s-1 6 1 6 2-4 3-4 0 3 1 3 2-1 3-2M2 14.5h12"/></svg>Assinar</span>
+          <span class="opt"><svg viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Marca</span>
+          <span class="opt"><svg viewBox="0 0 16 16"><path d="M12.5 7A4.5 4.5 0 1 0 11 11.4M12.5 3v4h-4"/></svg>Girar</span>
+          <span class="aw__sp"></span><span data-p-dl>Baixar PDF</span>
+        </div>
+        <div class="pw__body" aria-hidden="true">
+          <div class="pw__thumbs" data-p-thumbs>
+            <span class="pw__pt is-on" style="--i:0"><b>1</b></span>
+            <span class="pw__pt pw__pt--2" style="--i:1"><b>2</b></span>
+            <span class="pw__pt pw__pt--3" style="--i:2"><b>3</b></span>
+          </div>
+          <div class="pw__stage">
+            <div class="pw__page">
+              <p class="mh">Contrato de prestação de serviço</p>
+              <p>As partes abaixo combinam a manutenção mensal dos computadores da loja, com visita técnica a cada quinze dias e atendimento por telefone em horário comercial.</p>
+              <p><span class="pw__hl"><i data-p-hl></i>O pagamento vence no dia 10 de cada mês.</span> O contrato vale por doze meses e pode ser renovado.</p>
+              <div class="pw__fields"><label>Nome<span class="pw__in" data-p-name>Maria da Conceição</span></label><label>Cidade<span class="pw__in">Salvador</span></label></div>
+              <div class="pw__check"><span class="pw__box is-on" data-p-box><svg viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span>Li e concordo com as cláusulas</div>
+              <div class="pw__sign"><svg viewBox="0 0 200 58"><path data-p-sig d="M6 44c10-2 14-30 22-30 6 0-2 30 6 30 7 0 9-22 16-22 5 0 1 16 7 16 6 0 9-14 15-14 5 0 2 12 8 12 7 0 10-20 18-20 4 0 0 18 6 18 8 0 14-12 22-12 7 0 4 8 11 8 9 0 22-6 51-10"/></svg></div>
+              <span class="pw__sign-label">Assinatura</span>
+            </div>
+          </div>
+        </div>
+        <span class="aw__toast" data-p-toast aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Contrato de serviço.pdf baixado</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="recursos" aria-labelledby="recursos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="recursos-h">Quatro apps em uma página. <span class="muted">Cada um lê e grava o próprio formato.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>O Aurora abre cada arquivo no app certo</h3>
+            <p>Escolha um arquivo do Word, Excel, PowerPoint ou um PDF, e o Aurora abre o app que lê aquele formato, com títulos, listas e tabelas.</p>
+            <div class="panel" data-fx="painterly-landscape" data-fx-seed="21" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-br"><div class="at-corner wide" data-ui-loop>
+                <div class="ui ui-files" data-ui="files" data-reading="Abrindo {n} de {total}">
+                  <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 arquivos abertos</span></div>
+                  <ul class="ui-files__grid">
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/aurora-texto.svg" alt=""></span><span class="ui-file__name">Relatório.docx</span><span class="ui-file__kind">Texto</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/aurora-planilha.svg" alt=""></span><span class="ui-file__name">Orçamento.xlsx</span><span class="ui-file__kind">Planilha</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/aurora-slides.svg" alt=""></span><span class="ui-file__name">Diretoria.pptx</span><span class="ui-file__kind">Slides</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/aurora-pdf.svg" alt=""></span><span class="ui-file__name">Contrato.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/aurora-planilha.svg" alt=""></span><span class="ui-file__name">Estoque.xlsx</span><span class="ui-file__kind">Planilha</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/aurora-pdf.svg" alt=""></span><span class="ui-file__name">Recibo.pdf</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Rascunho salvo no navegador</h3>
+            <p>Cada mudança fica salva neste navegador. Feche a aba e, na volta, o botão Continuar abre o último arquivo de cada app.</p>
+            <div class="panel" data-fx="painterly-landscape" data-fx-seed="47" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Salvo neste navegador<time>agora</time></span><span class="ui-note__body">Relatório de outubro, 214 palavras</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">PDF assinado<time>2min</time></span><span class="ui-note__body">Contrato de serviço.pdf, 3 páginas</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Baixado como .xlsx<time>5min</time></span><span class="ui-note__body">Orçamento da loja.xlsx</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Tudo acontece no navegador, sem servidor</h3>
+          <p>Ler, editar e gravar os arquivos acontece dentro do navegador. O resultado vai direto para a sua pasta de downloads.</p>
+          <div class="panel">
+            <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout":"lanes","alt":"Um arquivo do seu computador é aberto pelo Aurora Office no navegador, no app Texto, Planilha, Slides ou PDF, e volta salvo para o computador.","curve":"curve","input":{"label":"Computador","icon":"ui:laptop"},"core":{"label":"Aurora Office","icon":"ui:app-window","meta":"no navegador"},"lanes":[{"label":"Texto","icon":"aurora-texto","meta":".docx"},{"label":"Planilha","icon":"aurora-planilha","meta":".xlsx"},{"label":"Slides","icon":"aurora-slides","meta":".pptx"},{"label":"PDF","icon":"aurora-pdf","meta":".pdf"}],"output":{"label":"Downloads","icon":"ui:download","done":true}}</script></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Quatro formatos que o Aurora grava</h3>
+          <p>Os arquivos do Office seguem o padrão aberto que o Word, o Excel e o PowerPoint leem. O PDF abre em qualquer leitor.</p>
+          <div class="panel" data-fx="painterly-landscape" data-fx-seed="34" data-fx-params='{"drift":0}' role="img" aria-label="Arquivos .docx, .xlsx, .pptx e .pdf">
+            <div class="fmt" aria-hidden="true">
+              <span><img src="assets/icons/aurora-texto.svg" alt="" width="64" height="64">.docx</span>
+              <span><img src="assets/icons/aurora-planilha.svg" alt="" width="64" height="64">.xlsx</span>
+              <span><img src="assets/icons/aurora-slides.svg" alt="" width="64" height="64">.pptx</span>
+              <span><img src="assets/icons/aurora-pdf.svg" alt="" width="64" height="64">.pdf</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement ground-surface" id="privacidade" data-moment="word-highlight" aria-label="Privacidade">
+    <div class="wrap">
+      <p class="t-label">Privacidade</p>
+      <p class="mo-wh__text">O Aurora Office roda inteiro no seu navegador. Você abre, edita, assina e salva os seus arquivos sem criar conta e sem servidor, e nenhum documento seu é <strong>enviado para a internet</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas" aria-labelledby="perguntas-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="perguntas-h">Perguntas sobre o Aurora Office</h2>
+          <p>Respostas curtas sobre arquivos, rascunhos, fórmulas e o que cada app deixa de fora.</p>
+        </div>
+        <div class="faq span-7 start-6">
+          <div class="faq__item"><h3>Fórmulas da Planilha no Excel</h3><p>Ao salvar, o Aurora grava as fórmulas em inglês, como o Excel espera, e o arquivo abre com os mesmos valores.</p></div>
+          <div class="faq__item"><h3>Onde o Aurora guarda o rascunho</h3><p>O rascunho fica neste navegador. O arquivo final vai para a sua pasta de downloads.</p></div>
+          <div class="faq__item"><h3>Funções da Planilha</h3><p>SOMA, MÉDIA, MÍNIMO, MÁXIMO, CONT.VALORES, SE, E, OU, ARRED, RAIZ, CONCAT e HOJE, em português ou em inglês.</p></div>
+          <div class="faq__item"><h3>O que o PDF do Aurora deixa de fora</h3><p>Ele não muda o texto que já vem no arquivo nem lê páginas escaneadas. Para trocar uma frase, cubra com o corretivo branco e escreva por cima.</p></div>
+          <div class="faq__item"><h3>Atalhos da Planilha</h3><p>Setas, Enter e Tab andam entre as células, e Ctrl+V traz de uma vez os dados copiados de outra planilha.</p></div>
+          <div class="faq__item"><h3>O que fica de fora no Texto e nos Slides</h3><p>Gráficos, comentários e animações. Texto, tabelas, fórmulas e tópicos chegam inteiros.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Abrir o Aurora Office</h2>
+        <p>Sem instalar e sem criar conta. Comece por um documento em branco ou por um arquivo seu.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="app/">Abrir o Aurora Office<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Aurora Office</a>
+          <p class="footer__lede">Texto, planilha, slides e PDF no navegador, com os seus arquivos no seu computador.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Apps</h3><ul><li><a href="#texto">Texto</a></li><li><a href="#planilha">Planilha</a></li><li><a href="#slides">Slides</a></li><li><a href="#pdf">PDF</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Arquivos</h3><ul><li><a href="#recursos">Formatos</a></li><li><a href="#privacidade">Privacidade</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Ajuda</h3><ul><li><a href="#perguntas">Perguntas</a></li><li><a href="app/">Abrir o app</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Aurora Office &nbsp; Nomes e logos de produtos são marcas dos seus donos.</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" href="app/">Abrir o Aurora Office</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="demos.js"></script>
+</body>
+</html>
