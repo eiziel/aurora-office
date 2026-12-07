@@ -347,3 +347,22 @@ textarea.slide-body { flex: 1; }
   .pdf-scroll { padding: 16px 8px 64px; }
   .pdf-body { padding: 0 8px; }
 }
+
+/* digital signature with a certificate (CertSignModal) */
+.cert-box { display: grid; gap: 12px; background: var(--surface); border-radius: 14px; padding: 14px; }
+.cert-box p { margin: 0; font-size: 14px; }
+.cert-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cert-file { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.cert-label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.cert-label .sig-input { color: var(--ink); }
+.cert-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .cert-meta { grid-template-columns: 1fr; } }
+.cert-check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.cert-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
+.cert-steps a { color: var(--ink); font-weight: 600; }
+.cert-list { display: grid; gap: 8px; }
+.cert-item { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid transparent; border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.cert-item.on { border-color: var(--ink); }
+.cert-item span { display: grid; gap: 2px; font-size: 14px; }
+.cert-item small { color: var(--muted); font-size: 12px; }
+.cert-err { margin: 0; color: #b42318; font-size: 14px; font-weight: 500; }

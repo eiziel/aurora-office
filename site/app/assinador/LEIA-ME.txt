@@ -1,0 +1,12 @@
+Aurora Assinador
+
+Para assinar PDFs do Aurora Office com certificado A3 (token USB ou cartao).
+
+1. Instale o programa (driver) do seu token, se ainda nao estiver instalado.
+2. Conecte o token.
+3. De dois cliques em Aurora-Assinador.cmd e deixe a janela aberta.
+4. No Aurora Office, abra o PDF e use "Assinar com certificado" > "Token ou cartao A3".
+   O PIN e pedido pela janela do proprio token.
+
+O programa so atende o proprio computador (127.0.0.1, porta 47222) e so aceita pedidos
+do Aurora Office. Feche a janela para encerrar.

@@ -3,6 +3,7 @@ import TopBar from './TopBar.jsx';
 import Icon from './PdfIcons.jsx';
 import PdfPage, { newId } from './PdfPage.jsx';
 import SignModal from './SignModal.jsx';
+import CertSignModal from './CertSignModal.jsx';
 import { baseName, downloadBlob, pickFile } from '../lib/files.js';
 import { idbGet, idbSet } from '../lib/idb.js';
 import {
@@ -478,6 +479,7 @@ export default function Pdf({ initialFile, fresh, onHome }) {
           { label: 'Juntar PDF', onClick: combine },
           { label: 'Imagens → PDF', onClick: fromImages },
           { label: 'Imprimir', onClick: print },
+          { label: 'Assinar com certificado', onClick: () => setModal({ kind: 'cert' }) },
           { label: 'Baixar PDF', onClick: download, primary: true },
         ]}
       />
@@ -627,6 +629,17 @@ export default function Pdf({ initialFile, fresh, onHome }) {
             setModal(null);
             setPlacing({ ...sig, sign: true });
             setStatus('Clique na página onde vai a assinatura');
+          }}
+        />
+      )}
+      {modal?.kind === 'cert' && (
+        <CertSignModal
+          build={() => build()}
+          onClose={() => setModal(null)}
+          onDone={(bytes, who) => {
+            setModal(null);
+            downloadBlob(new Blob([bytes], { type: 'application/pdf' }), `${name || 'Documento'} - assinado.pdf`);
+            setStatus(`PDF assinado digitalmente por ${who}`);
           }}
         />
       )}
